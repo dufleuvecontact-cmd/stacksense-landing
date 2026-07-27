@@ -8,8 +8,10 @@
   <title>POST TITLE HERE</title>
   <!-- FILL IN: meta description, 140 to 160 chars -->
   <meta name="description" content="ONE OR TWO SENTENCE SUMMARY HERE." />
-  <!-- FILL IN: canonical must match the final URL exactly, including .html -->
-  <link rel="canonical" href="https://stacksense.ca/blog/YOUR-SLUG.html" />
+  <!-- FILL IN: canonical must match the final URL exactly. The public URL drops
+       .html (see vercel.json redirects/rewrites) even though the file on disk
+       keeps it, so this stays extensionless. -->
+  <link rel="canonical" href="https://stacksense.ca/blog/YOUR-SLUG" />
   <!-- FILL IN: change noindex to index. It ships as noindex so the deployed template itself never gets crawled. -->
   <meta name="robots" content="noindex, follow" />
   <meta name="theme-color" content="#0c0e12" />
@@ -17,7 +19,7 @@
   <!-- FILL IN: og/twitter tags, usually same as title and description -->
   <meta property="og:title" content="POST TITLE HERE" />
   <meta property="og:description" content="SUMMARY HERE." />
-  <meta property="og:url" content="https://stacksense.ca/blog/YOUR-SLUG.html" />
+  <meta property="og:url" content="https://stacksense.ca/blog/YOUR-SLUG" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="POST TITLE HERE" />
   <meta name="twitter:description" content="SUMMARY HERE." />
@@ -34,7 +36,7 @@
     "author": { "@type": "Person", "name": "Jad Gouiza" },
     "publisher": { "@type": "Organization", "name": "StackSense" },
     "datePublished": "2026-01-01",
-    "mainEntityOfPage": "https://stacksense.ca/blog/YOUR-SLUG.html"
+    "mainEntityOfPage": "https://stacksense.ca/blog/YOUR-SLUG"
   }
   </script>
 
@@ -106,7 +108,7 @@
       <h2>Related articles</h2>
       <ul>
         <li>
-          <a href="/blog/OTHER-POST.html">OTHER POST TITLE</a>
+          <a href="/blog/OTHER-POST">OTHER POST TITLE</a>
           <span class="related-desc">ONE LINE DESCRIPTION.</span>
         </li>
       </ul>
