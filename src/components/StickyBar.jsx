@@ -120,7 +120,7 @@ export default function StickyBar() {
       <div className="sticky-bar-inner">
         <div className="sticky-bar-label">
           <strong>Get early access — free</strong>
-          <span className="sticky-bar-sub">$9.99/mo locked for life — launch price will be $13.99–19.99.</span>
+          <span className="sticky-bar-sub">First 30 coaches lock $49/mo forever. No card required.</span>
         </div>
         <div className="sticky-bar-form">
           <WaitlistCapture variant="sticky" source="sticky" />

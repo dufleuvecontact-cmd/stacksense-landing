@@ -77,16 +77,16 @@ function PhoneMockup() {
         </div>
       </div>
 
-      {/* Floating card – streak */}
+      {/* Floating card – adherence (illustrative) */}
       <div className="hero-float" style={{
         position: 'absolute', bottom: 80, left: -65,
         background: '#fff', border: '1px solid #dce8e5', borderRadius: 14,
         padding: '10px 14px', boxShadow: '0 8px 24px rgba(0,0,0,.1)',
         width: 148,
       }}>
-        <div style={{ fontSize: '.58rem', color: '#7a9490', fontFamily: 'var(--font-sans)', marginBottom: 3 }}>Current Streak</div>
-        <div style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--teal)', fontFamily: 'var(--font-sans)', lineHeight: 1 }}>21d</div>
-        <div style={{ fontSize: '.58rem', color: '#7a9490', fontFamily: 'var(--font-sans)', marginTop: 2 }}>Personal best 🎯</div>
+        <div style={{ fontSize: '.58rem', color: '#7a9490', fontFamily: 'var(--font-sans)', marginBottom: 3 }}>Dose adherence</div>
+        <div style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--teal)', fontFamily: 'var(--font-sans)', lineHeight: 1 }}>18/21</div>
+        <div style={{ fontSize: '.58rem', color: '#7a9490', fontFamily: 'var(--font-sans)', marginTop: 2 }}>Last 3 weeks</div>
       </div>
     </div>
   )
@@ -160,16 +160,16 @@ export default function Hero() {
             </h1>
 
             <p className="sr d3 lead hero-lead">
-              StackSense gives every client a free tracking app, and gives you a roster: assigned protocols, real dose adherence, and check-ins, without another status-update DM.
+              StackSense gives every client a free tracking app, and gives you a roster: assigned protocols and real dose adherence, without another status-update DM.
             </p>
 
             <div className="sr d3 hero-founder">
-              Built by <strong style={{ color: 'var(--text)', fontWeight: 600 }}>Jad Gouiza</strong>, who was coaching without any real idea whether clients were following the protocol.
+              Built by <strong style={{ color: 'var(--text)', fontWeight: 600 }}>Jad Gouiza</strong>, after around ten coaches described the same problem: clients say they're compliant, and there's no way to check.
             </div>
 
             <div className="sr d4 hero-capture">
               <WaitlistCapture variant="hero" source="hero" />
-              <div className="hero-onboarding-note">Founding coaches are being onboarded right now.</div>
+              <div className="hero-onboarding-note">Founding coaches are onboarded first, in small batches.</div>
               <a href="#product" className="hero-demo-link">Poke around the live demo first ↓</a>
             </div>
 
@@ -177,7 +177,7 @@ export default function Hero() {
               {[
                 'Assign a protocol in one tap — it clones straight to their app',
                 'See real dose adherence, not a text update',
-                'Symptoms and bloodwork stay consent-gated until they share',
+                'Bloodwork stays consent-gated until they choose to share it',
               ].map(t => (
                 <div key={t} style={{ display: 'flex', alignItems: 'center', gap: '.5rem' }}>
                   <CheckCircle2 size={15} color="var(--teal)" strokeWidth={2.5} style={{ flexShrink: 0 }}/>

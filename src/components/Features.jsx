@@ -4,24 +4,24 @@ import { LayoutGrid, Clock, Search, Activity } from 'lucide-react'
 const features = [
   {
     icon: LayoutGrid, title: 'Protocol Templates & One-Tap Assign',
-    desc: 'Build a supplement, peptide, or cycle protocol once. Assign it to any client and it clones straight into their app, schedule, dosing, and reminders included.',
+    desc: 'Build a supplement, peptide, or cycle protocol once. Assign it to any client and it clones straight into their app — schedule, dosing, and reminders included, with zero setup on their end.',
     color: 'var(--teal)', span: 3, featured: true,
     tags: ['Templates', 'Clone-on-assign', 'Reminders'],
   },
   {
     icon: Search, title: 'AI Research Engine',
-    desc: 'Look up mechanism of action, dosing guidance, interactions, and safety profile for any compound, cited from clinical sources, before you recommend it.',
+    desc: 'Look up mechanism of action, dosing guidance, interactions, and safety profile for any of 478 compounds before you recommend it. Every entry carries an evidence grade, so you can see how solid the data actually is.',
     color: 'var(--teal-deep)', span: 3, featured: true,
-    tags: ['Mechanism', 'Dosing', 'Interactions', 'Safety'],
+    tags: ['Mechanism', 'Dosing', 'Interactions', 'Evidence-graded'],
   },
   {
     icon: Clock, title: 'Client Roster & Adherence',
-    desc: 'See every client’s dose adherence at a glance. They log taken, skipped, or snoozed doses in their own app — you see the roster, not a spreadsheet.',
+    desc: 'See every client’s dose adherence at a glance, worst-first. They log taken, skipped, or snoozed doses in their own app — you see the roster, not a spreadsheet.',
     color: 'var(--teal)', span: 3,
   },
   {
-    icon: Activity, title: 'Consent-Gated Bloodwork & Symptoms',
-    desc: 'See a client’s blood markers and symptom trends once they’ve agreed to share them. Nothing about their health surfaces on your side by default.',
+    icon: Activity, title: 'Consent-Gated Bloodwork',
+    desc: 'See a client’s blood markers only once they’ve agreed to share them — and they can revoke it at any time. Nothing about their health surfaces on your side by default.',
     color: 'var(--teal-light)', span: 3,
   },
 ]

@@ -5,6 +5,7 @@ const links = [
   { label: 'Live demo', href: '/#product' },
   { label: 'How it works', href: '/#how' },
   { label: 'Features', href: '/#features' },
+  { label: 'Pricing', href: '/#pricing' },
   { label: 'FAQ', href: '/#faq' },
   { label: 'Investors', href: '/investors' },
 ]

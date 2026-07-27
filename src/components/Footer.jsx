@@ -2,7 +2,7 @@
 
 
 const navCols = {
-  Product:  [['Live demo','/#product'],['How it works','/#how'],['Features','/#features'],['Get early access','/#waitlist']],
+  Product:  [['Live demo','/#product'],['How it works','/#how'],['Features','/#features'],['Pricing','/#pricing'],['Get early access','/#waitlist']],
   Company:  [['Investors','/investors'],['Contact','/#contact']],
   Legal:    [['Privacy Policy','/privacy-policy.html'],['Terms of Use','/terms-of-service.html'],['Data Retention','/data-retention-policy.html'],['Data Requests','mailto:legal@stacksense.ca']],
 }
@@ -54,7 +54,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div style={{ borderTop:'1px solid rgba(255,255,255,.07)',padding:'1.5rem 0',display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:'.75rem' }}>
-          <p style={{ fontSize:'.76rem',color:'rgba(255,255,255,.3)',fontFamily:'var(--font-sans)' }}>© 2026 StackSense Inc. All rights reserved.</p>
+          <p style={{ fontSize:'.76rem',color:'rgba(255,255,255,.3)',fontFamily:'var(--font-sans)' }}>© 2026 StackSense. All rights reserved.</p>
           <div style={{ display:'flex',gap:'1.25rem',flexWrap:'wrap' }}>
             {[['Privacy Policy','/privacy-policy.html'],['Terms of Use','/terms-of-service.html'],['Data Retention','/data-retention-policy.html'],['Contact','#contact']].map(([l,h]) => (
               <a key={l} href={h} style={{ display:'inline-block',padding:'.35rem 0',color:'rgba(255,255,255,.3)',textDecoration:'none',fontSize:'.75rem',fontFamily:'var(--font-sans)',transition:'color .15s' }}
