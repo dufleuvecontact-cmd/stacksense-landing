@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CheckCircle2, Bell } from 'lucide-react'
+import { Bell } from 'lucide-react'
 import WaitlistCapture from './WaitlistCapture'
 
 // The interactive demo section sits directly below the hero; whenever the hero
@@ -173,18 +173,6 @@ export default function Hero() {
               <a href="#product" className="hero-demo-link">Poke around the live demo first ↓</a>
             </div>
 
-            <div className="sr d5 hero-features">
-              {[
-                'Assign a protocol in one tap — it clones straight to their app',
-                'See real dose adherence, not a text update',
-                'Bloodwork stays consent-gated until they choose to share it',
-              ].map(t => (
-                <div key={t} style={{ display: 'flex', alignItems: 'center', gap: '.5rem' }}>
-                  <CheckCircle2 size={15} color="var(--teal)" strokeWidth={2.5} style={{ flexShrink: 0 }}/>
-                  <span className="small" style={{ fontWeight: 500 }}>{t}</span>
-                </div>
-              ))}
-            </div>
           </div>
 
           {/* Right — app mockup with scroll-tilt + glow (skipped on small phones) */}
@@ -248,13 +236,6 @@ export default function Hero() {
           font-family: var(--font-sans);
         }
         .hero-demo-link:hover { text-decoration: underline; }
-        .hero-features {
-          display: flex;
-          flex-direction: column;
-          gap: 0.55rem;
-          width: 100%;
-          max-width: 560px;
-        }
         .hero-phone-container {
           position: relative;
           display: flex;
@@ -288,13 +269,6 @@ export default function Hero() {
           .hero-capture .wlc-micro, .hero-capture .wlc-error { text-align: center; }
           .hero-capture .wlc-ref-toggle { align-self: center; }
           .hero-capture .wlc-hero > .pill { align-self: center; }
-          .hero-features {
-            justify-items: center;
-            max-width: 420px;
-            margin: 0 auto;
-            align-items: flex-start;
-          }
-          .hero-features > div { width: 100%; max-width: 360px; text-align: left; }
         }
         @media (max-width: 520px) {
           /* Mobile fold budget: H1 + subhead + email + button + consent above the fold */
@@ -304,7 +278,6 @@ export default function Hero() {
           /* fold budget: capture comes before the founder line on small screens */
           .hero-founder { order: 5; margin-bottom: 0; margin-top: .2rem; }
           .hero-capture { margin-bottom: 1.1rem; }
-          .hero-features { order: 6; margin-top: 1rem; }
           /* floating cards sit at right:-70 / left:-65 — they clip past the viewport edge here */
           .hero-float { display: none; }
         }
