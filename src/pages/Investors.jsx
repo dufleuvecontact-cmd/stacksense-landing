@@ -88,7 +88,7 @@ const slides = [
       { value: '$2,935', label: 'LTV Per Coach', sub: 'Standard tier, vs $245 consumer' },
       { value: '15–40', label: 'Users Per Coach Closed', sub: 'Each coach lands a pre-accountable cohort' },
     ],
-    body: 'Solo $79 (20 clients) · Pro $149 (50) · Studio $249 (unlimited). Hard caps, no metered overage — the market norm and zero billing complexity. Client app free forever: it is the distribution. Founding cohort is capped at 10 coaches at $49 locked, priced as validation and case studies rather than revenue.',
+    body: 'Solo $79 (20 clients) · Pro $149 (50) · Studio $249 (unlimited). Hard caps, no metered overage — the market norm and zero billing complexity. Client app free forever: it is the distribution. Founding cohort is capped at 30 coaches at $49 locked, priced as validation and case studies rather than revenue.',
   },
   {
     id: 'team',

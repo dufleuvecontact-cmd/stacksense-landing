@@ -12,7 +12,7 @@ const tiers = [
     price: '$49',
     cap: 'Up to 50 clients',
     perClient: 'under $1 per client',
-    note: 'First 10 coaches only · free until the dashboard ships',
+    note: 'First 30 coaches only · free until the dashboard ships',
     locked: true,
     features: [
       'Locked at $49/mo forever — never repriced',

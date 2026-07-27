@@ -120,7 +120,7 @@ export default function StickyBar() {
       <div className="sticky-bar-inner">
         <div className="sticky-bar-label">
           <strong>Get early access — free</strong>
-          <span className="sticky-bar-sub">First 10 coaches lock $49/mo forever. No card required.</span>
+          <span className="sticky-bar-sub">First 30 coaches lock $49/mo forever. No card required.</span>
         </div>
         <div className="sticky-bar-form">
           <WaitlistCapture variant="sticky" source="sticky" />
