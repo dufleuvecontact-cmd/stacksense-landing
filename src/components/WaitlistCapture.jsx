@@ -1,16 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
-import { ArrowRight, Check, Copy, Star } from 'lucide-react'
+import { ArrowRight, Check, Copy } from 'lucide-react'
 import { track } from '@vercel/analytics'
 import {
-  store, markJoined, startCheckout, getUrlRef,
-  JOINED_EVENT, FOUNDING_EVENT, FOUNDING_SETTLED_EVENT, EMAIL_RE,
+  store, markJoined, getUrlRef, JOINED_EVENT, EMAIL_RE,
 } from '../lib/waitlistShared'
-
-// Ack for the pitch-column founding button: fired on every terminal
-// (non-redirect) outcome so it can re-enable itself without a blind timer.
-function settleFounding() {
-  window.dispatchEvent(new CustomEvent(FOUNDING_SETTLED_EVENT))
-}
 
 /**
  * variant: 'hero' (inline row capture), 'form' (waitlist-section card body),
@@ -28,7 +21,6 @@ export default function WaitlistCapture({ variant = 'form', source = variant }) 
   const [code, setCode] = useState(() => store.code)
   const [isFounder, setIsFounder] = useState(() => store.founder)
   const [copied, setCopied] = useState(false)
-  const [upgrading, setUpgrading] = useState(false)
   const emailRef = useRef(null)
   const copyTimer = useRef(null)
 
@@ -53,69 +45,6 @@ export default function WaitlistCapture({ variant = 'form', source = variant }) 
     const data = await res.json()
     return { res, data }
   }
-
-  async function joinThenCheckout() {
-    setUpgrading(true)
-    setError('')
-    try {
-      const { res, data } = await postJoin()
-      let joinedCode = ''
-      if (res.ok) {
-        joinedCode = data.code
-        track('waitlist_join', { source: source + '-founding' })
-        if (typeof window !== 'undefined' && window.rdt) window.rdt('track', 'SignUp')
-        markJoined({ code: data.code, email })
-      } else if (data.code === 'DUPLICATE') {
-        // Already on the list — webhook links the payment by email.
-        markJoined({ email })
-      } else {
-        setError(data.message || 'Something went wrong. Please try again.')
-        setUpgrading(false)
-        settleFounding()
-        return
-      }
-      track('founding_checkout')
-      const redirected = await startCheckout(email, joinedCode)
-      if (!redirected) { setUpgrading(false); settleFounding() }
-    } catch (err) {
-      console.error(err)
-      setError('Network hiccup — please try again.')
-      setUpgrading(false)
-      settleFounding()
-    }
-  }
-
-  // The founding button lives on the pitch card (one CTA per column). It fires
-  // this event; the waitlist form owns the email field, so it completes the flow.
-  useEffect(() => {
-    if (variant !== 'form') return
-    const onFounding = () => {
-      if (store.founder) {
-        // Already a founding member — never route into a second $1 checkout.
-        settleFounding()
-        return
-      }
-      if (store.joined && store.email) {
-        setUpgrading(true)
-        startCheckout(store.email, store.code)
-          .then(r => { if (!r) { setUpgrading(false); settleFounding() } })
-          .catch(() => { setUpgrading(false); settleFounding() })
-        return
-      }
-      if (!EMAIL_RE.test(email) || !consent) {
-        setError('Enter your email and tick the box first — then the $1 checkout takes about 20 seconds.')
-        emailRef.current?.focus()
-        settleFounding()
-        return
-      }
-      joinThenCheckout()
-    }
-    window.addEventListener(FOUNDING_EVENT, onFounding)
-    return () => window.removeEventListener(FOUNDING_EVENT, onFounding)
-    // joinThenCheckout is recreated per render; the listener is re-bound whenever
-    // its inputs (email/consent/refCode) change, which is what matters here.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [variant, email, consent, refCode])
 
   function validate() {
     if (!EMAIL_RE.test(email)) {
@@ -158,17 +87,6 @@ export default function WaitlistCapture({ variant = 'form', source = variant }) 
     setSubmitting(false)
   }
 
-  async function upgrade() {
-    setUpgrading(true)
-    try {
-      const redirected = await startCheckout(store.email || email, code)
-      if (!redirected) setUpgrading(false)
-    } catch (err) {
-      console.error(err)
-      setUpgrading(false)
-    }
-  }
-
   function copy() {
     navigator.clipboard.writeText(`https://stacksense.ca/?ref=${code}`).catch(() => {})
     clearTimeout(copyTimer.current)
@@ -189,14 +107,14 @@ export default function WaitlistCapture({ variant = 'form', source = variant }) 
         </h3>
         <p className="body-text" style={{ marginBottom: '1.1rem', color: 'var(--text-2)' }}>
           {isFounder
-            ? 'Your Founding Coach spot and pricing are locked in.'
+            ? 'Your Founding Coach spot is locked in.'
             : 'Your spot is saved — check your inbox for your referral link.'}
         </p>
 
         {code && (
-          <div style={{ background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: 10, padding: '1rem', marginBottom: !isFounder ? '1rem' : 0, textAlign: 'left' }}>
+          <div style={{ background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: 10, padding: '1rem', textAlign: 'left' }}>
             <p style={{ fontSize: '.78rem', fontWeight: 700, color: 'var(--text)', marginBottom: '.55rem', fontFamily: 'var(--font-sans)' }}>
-              Share your link — when 1 coach joins, you get 2 free months at launch.
+              Share your link with another coach.
             </p>
             <div style={{ display: 'flex', gap: '.5rem' }}>
               <div style={{ flex: 1, background: '#fff', border: '1px solid var(--border)', borderRadius: 6, padding: '.5rem .75rem', fontSize: '.73rem', color: 'var(--text-2)', fontFamily: 'monospace', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', userSelect: 'all' }}>
@@ -209,29 +127,13 @@ export default function WaitlistCapture({ variant = 'form', source = variant }) 
           </div>
         )}
 
-        {!isFounder && (
-          <div style={{ background: 'rgba(45,106,79,.04)', border: '1px solid rgba(45,106,79,.2)', borderRadius: 10, padding: '1rem', textAlign: 'left' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '.5rem', marginBottom: '.4rem' }}>
-              <Star size={14} color="var(--teal)" strokeWidth={2} />
-              <span style={{ fontSize: '.83rem', fontWeight: 700, fontFamily: 'var(--font-sans)', color: 'var(--text)' }}>
-                Want to lock $9.99/mo forever + 6 months free?
-              </span>
-            </div>
-            <p className="small" style={{ marginBottom: '.8rem', lineHeight: 1.55 }}>
-              $9.99/mo locked for life — launch price will be $13.99–19.99.
-            </p>
-            <button onClick={upgrade} disabled={upgrading} className="btn btn-teal" style={{ width: '100%', justifyContent: 'center' }}>
-              {upgrading ? 'Redirecting to Stripe…' : 'Become a founding coach for $1 →'}
-            </button>
-          </div>
-        )}
       </div>
     )
   }
 
   /* ---------- capture form ---------- */
   const sticky = variant === 'sticky'
-  const busy = submitting || upgrading
+  const busy = submitting
 
   return (
     <form onSubmit={submit} className={`wlc wlc-${variant}`} noValidate>

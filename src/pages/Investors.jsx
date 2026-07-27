@@ -13,57 +13,58 @@ const slides = [
     id: 'title',
     eyebrow: 'INVESTOR DECK · 2026',
     title: 'StackSense',
-    subtitle: 'The intelligent supplement & peptide tracking platform.',
-    body: 'Finally know what your supplements are actually doing — with data, not guesswork.',
+    subtitle: 'The protocol OS for coaches who run client stacks.',
+    body: 'Coaches assign peptide, hormone, and supplement protocols — then find out whether clients actually followed them.',
     gradient: '#fff',
     dark: false,
   },
   {
     id: 'problem',
     eyebrow: 'THE PROBLEM',
-    title: 'Millions are supplementing blind.',
+    title: 'Coaches are flying blind on adherence.',
     points: [
-      { icon: AlertTriangle, text: 'No way to know which supplement in a stack is actually working' },
-      { icon: AlertTriangle, text: 'People combine compounds with no easy way to see what the research says' },
-      { icon: AlertTriangle, text: 'Existing tools are just pill reminders — zero intelligence, zero insight' },
-      { icon: AlertTriangle, text: 'Bloodwork results sit in PDFs with no correlation to protocols' },
+      { icon: AlertTriangle, text: 'Clients say they\'re compliant; the coach has no way to check' },
+      { icon: AlertTriangle, text: 'Protocols get delivered over WhatsApp threads, Google Sheets, and PDFs' },
+      { icon: AlertTriangle, text: 'Coaching platforms handle workouts and macros — zero compound support' },
+      { icon: AlertTriangle, text: 'Peptide trackers are single-player: no coach layer at all' },
     ],
-    stat: { value: '$62B+', label: 'Global supplement market (2025), growing 9% YoY' },
+    stat: { value: '$25–245', label: 'Verified monthly price band for coach software — none of it compound-native' },
   },
   {
     id: 'solution',
     eyebrow: 'THE SOLUTION',
-    title: 'StackSense connects the dots.',
+    title: 'One coach lands 15–40 clients at once.',
     points: [
-      { icon: Activity, text: 'Track doses, cycles, and protocols with clinical-grade logging' },
-      { icon: Shield, text: 'Educational interaction notes from published research across 420+ compounds' },
-      { icon: Brain, text: 'AI-powered bloodwork analysis correlating results to protocols' },
-      { icon: BarChart3, text: 'Longitudinal insights showing what\'s actually moving the needle' },
+      { icon: Activity, text: 'Assign a protocol from a 478-compound library — it clones into the client\'s app' },
+      { icon: BarChart3, text: 'Compliance rollup: dose adherence per client, computed server-side, worst-first' },
+      { icon: Shield, text: 'Consent-scoped by design — adherence at accept, labs opt-in and revocable' },
+      { icon: Brain, text: 'AI research engine for mechanism, dosing guidance, interactions, and safety' },
     ],
-    footer: 'From "I think this is working" → "I know exactly what changed and why."',
+    footer: 'Retention stops being willpower and becomes workflow — clients log because their coach reviews it.',
   },
   {
     id: 'market',
     eyebrow: 'MARKET OPPORTUNITY',
-    title: 'A massive, underserved market.',
+    title: 'A category nobody else covers.',
     metrics: [
-      { value: '$62B', label: 'Supplement Market', sub: 'Global, growing 9% YoY' },
-      { value: '$4.7B', label: 'Peptide Therapeutics', sub: 'Projected by 2028' },
-      { value: '77%', label: 'Adults Take Supplements', sub: 'US adults, CRN survey' },
-      { value: '0', label: 'Real Competitors', sub: 'No intelligent tracking exists' },
+      { value: '$209B', label: 'Supplement Market', sub: '2025, 9.5% CAGR — Grand View Research' },
+      { value: '$141B', label: 'Peptide Therapeutics', sub: '2025, 8.7% CAGR — Grand View Research' },
+      { value: '$150–500', label: 'Charged Per Client / Mo', sub: 'Target coach runs 20–100 clients' },
+      { value: '0', label: 'Compound-Native Coach Tools', sub: 'Verified across 8 named competitors, July 2026' },
     ],
-    body: 'The peptide and advanced supplementation space has exploded — yet there\'s no purpose-built platform to track, analyze, and optimize these protocols. We\'re building that infrastructure.',
+    body: 'Trainerize, TrueCoach, and Everfit run workouts and macros with zero compound support. Practice Better and Healthie deliver generic protocols with no compound library or cycle engine. Peptide trackers like PeptIQ and Smart Peptide Tracker are single-player. Nobody covers the compound-native coach↔client layer.',
   },
   {
     id: 'product',
     eyebrow: 'PRODUCT',
     title: 'A live product, not a pitch deck.',
     features: [
-      { icon: Smartphone, name: 'Protocol Tracking', desc: 'Log every dose, cycle, and compound with smart scheduling' },
-      { icon: Brain, name: 'AI Blood Analysis', desc: 'Upload bloodwork, get AI-powered insights correlated to your stack' },
-      { icon: Zap, name: 'Interaction Engine', desc: 'Educational interaction notes from published research across 420+ compounds' },
-      { icon: BarChart3, name: 'Progress Dashboard', desc: 'Visualize trends, streaks, and health markers over time' },
-      { icon: Globe, name: 'Compound Library', desc: '420+ research-backed compounds with clinical dosing data' },
+      { icon: Users, name: 'Client Roster', desc: 'Invite by one-time link, then read dose adherence per client, worst-first' },
+      { icon: Smartphone, name: 'One-Tap Assign', desc: 'Templates clone into client-owned protocol rows — zero setup on their side' },
+      { icon: Shield, name: 'Consent Scopes', desc: 'Adherence granted at accept; labs opt-in, revocable, and access-logged' },
+      { icon: Brain, name: 'AI Research Engine', desc: 'Mechanism, dosing guidance, interactions, and safety profile for any compound' },
+      { icon: Zap, name: 'Interaction Flags', desc: 'Rule-based shared-pathway and redundancy warnings across curated compounds' },
+      { icon: Globe, name: 'Compound Library', desc: '478 compounds — 297 supplements, 84 peptides — each with an evidence grade' },
     ],
     cta: 'Try the live demo at stacksense.ca',
   },
@@ -72,9 +73,9 @@ const slides = [
     eyebrow: 'TRACTION & MILESTONES',
     title: 'Building with momentum.',
     milestones: [
-      { phase: 'Done', items: ['Full MVP built & deployed', 'Core tracking engine live', '420+ compound library', 'AI bloodwork analysis', 'Waitlist open & growing'] },
-      { phase: 'In Progress', items: ['Beta tester onboarding', 'Mobile optimization', 'Referral system', 'User feedback integration'] },
-      { phase: 'Next', items: ['Practitioner portal', 'API for integrations', 'Enterprise tier', 'Community features'] },
+      { phase: 'Done', items: ['Client app live & deployed', 'Coach dashboard: roster, invites, one-tap assign', 'Consent scoping + RLS enforcement', '478-compound library', 'AI research engine live', 'Waitlist open & growing'] },
+      { phase: 'In Progress', items: ['First beta tester onboarded', 'Founding coach outreach', 'Mobile optimization', 'Symptom logging', 'Referral system'] },
+      { phase: 'Next', items: ['Session notes', 'White-label / Studio tier', 'Payments for coaches', 'Group programs'] },
     ],
   },
   {
@@ -85,11 +86,11 @@ const slides = [
       {
         name: 'Jad Gouiza',
         role: 'Founder & CEO',
-        bio: 'Built StackSense because he couldn\'t figure out which of his 8 supplements was actually working. Technical founder with deep domain expertise in health optimization and full-stack development.',
+        bio: 'Started StackSense because he couldn\'t figure out which of his 8 supplements was actually doing anything. Technical founder — builds the product end to end, and reworked it for B2B coaching after talking to around ten coaches who all described the same adherence problem.',
         linkedin: 'https://www.linkedin.com/in/jad-gouiza',
       },
     ],
-    quote: '"We\'re building StackSense because we were the users who couldn\'t find a tool that actually worked for this. The market is real, the pain is real, and the timing is right."',
+    quote: '"I started StackSense as the user who couldn\'t find a tool that worked for this, and rebuilt it for coaches once I heard the same complaint ten times over. The pain is real, and the timing is right."',
   },
   {
     id: 'ask',
@@ -602,9 +603,9 @@ export default function Investors() {
             fontWeight: 800, color: 'var(--text)', letterSpacing: '-.03em',
             lineHeight: 1.1, marginBottom: '1rem',
           }}>
-            Building the infrastructure for
+            Building the protocol OS for
             <br />
-            <span style={{ color: 'var(--teal)' }}>intelligent supplementation.</span>
+            <span style={{ color: 'var(--teal)' }}>coaches who run client stacks.</span>
           </h1>
           <p className="sr" style={{
             fontFamily: 'var(--font-sans)', fontSize: 'clamp(.95rem, 1.5vw, 1.15rem)',
