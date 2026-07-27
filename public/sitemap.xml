@@ -8,13 +8,19 @@
   </url>
   <url>
     <loc>https://stacksense.ca/blog/</loc>
-    <lastmod>2026-07-15</lastmod>
+    <lastmod>2026-07-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://stacksense.ca/blog/best-app-to-track-peptides-2026.html</loc>
     <lastmod>2026-07-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://stacksense.ca/blog/peptide-coaching-software.html</loc>
+    <lastmod>2026-07-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -45,18 +51,6 @@
   <url>
     <loc>https://stacksense.ca/blog/how-to-track-a-cjc-1295-and-ipamorelin-stack.html</loc>
     <lastmod>2026-07-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://stacksense.ca/blog/how-to-track-a-ghk-cu-protocol.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://stacksense.ca/blog/how-to-track-a-bpc-157-and-tb-500-stack.html</loc>
-    <lastmod>2026-07-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
