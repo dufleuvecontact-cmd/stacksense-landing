@@ -35,7 +35,7 @@ export default function Waitlist() {
               Get in <span className="teal-text">before launch.</span>
             </h2>
             <p className="lead" style={{ marginBottom: '1.5rem' }}>
-              StackSense is in early access, and pricing isn't announced yet. Joining the list is free, gets you invited before the public launch, and you can ignore every email we send.
+              StackSense is in early access. Joining the list is free, gets you invited before the public launch, and you can ignore every email we send. The first 10 coaches in lock $49/mo forever.
             </p>
 
             {founder && (
@@ -50,7 +50,7 @@ export default function Waitlist() {
             <ul className="wl-benefits">
               {[
                 'First in line when beta invites go out',
-                'Founding-coach rate when pricing is announced',
+                '$49/mo locked forever for the first 10 coaches',
                 'Free to join — no card, no commitment',
               ].map(b => (
                 <li key={b}><Check size={15} color="var(--teal)" strokeWidth={2.5} style={{ flexShrink: 0 }} /><span className="body-text">{b}</span></li>

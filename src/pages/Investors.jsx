@@ -79,6 +79,18 @@ const slides = [
     ],
   },
   {
+    id: 'business',
+    eyebrow: 'BUSINESS MODEL',
+    title: 'Flat tiers, stepped by client count.',
+    metrics: [
+      { value: '$131', label: 'Blended ARPU', sub: 'vs $11.67 on the retired consumer plan' },
+      { value: '~90%', label: 'Gross Margin', sub: 'Holds 80%+ across the sensitivity grid' },
+      { value: '$2,935', label: 'LTV Per Coach', sub: 'Standard tier, vs $245 consumer' },
+      { value: '15–40', label: 'Users Per Coach Closed', sub: 'Each coach lands a pre-accountable cohort' },
+    ],
+    body: 'Solo $79 (20 clients) · Pro $149 (50) · Studio $249 (unlimited). Hard caps, no metered overage — the market norm and zero billing complexity. Client app free forever: it is the distribution. Founding cohort is capped at 10 coaches at $49 locked, priced as validation and case studies rather than revenue.',
+  },
+  {
     id: 'team',
     eyebrow: 'THE TEAM',
     title: 'Builder-led, user-first.',
@@ -482,6 +494,7 @@ function SlideContent({ slide }) {
     case 'problem': return <PointsSlide slide={slide} />
     case 'solution': return <PointsSlide slide={slide} />
     case 'market': return <MetricsSlide slide={slide} />
+    case 'business': return <MetricsSlide slide={slide} />
     case 'product': return <ProductSlide slide={slide} />
     case 'traction': return <TractionSlide slide={slide} />
     case 'team': return <TeamSlide slide={slide} />

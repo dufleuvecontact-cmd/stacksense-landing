@@ -1,6 +1,7 @@
 import Hero from '../components/Hero'
 import HowItWorks from '../components/HowItWorks'
 import Features from '../components/Features'
+import Pricing from '../components/Pricing'
 import ProductPreview from '../components/ProductPreview'
 import Waitlist from '../components/Waitlist'
 import StickyBar from '../components/StickyBar'
@@ -26,6 +27,7 @@ export default function Home() {
       <HowItWorks />
       <MidCta />
       <Features />
+      <Pricing />
       <Waitlist />
       <FAQ />
       <Contact />

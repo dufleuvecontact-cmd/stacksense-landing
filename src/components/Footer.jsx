@@ -2,7 +2,7 @@
 
 
 const navCols = {
-  Product:  [['Live demo','/#product'],['How it works','/#how'],['Features','/#features'],['Get early access','/#waitlist']],
+  Product:  [['Live demo','/#product'],['How it works','/#how'],['Features','/#features'],['Pricing','/#pricing'],['Get early access','/#waitlist']],
   Company:  [['Investors','/investors'],['Contact','/#contact']],
   Legal:    [['Privacy Policy','/privacy-policy.html'],['Terms of Use','/terms-of-service.html'],['Data Retention','/data-retention-policy.html'],['Data Requests','mailto:legal@stacksense.ca']],
 }
