@@ -9,10 +9,10 @@ const features = [
     tags: ['Templates', 'Clone-on-assign', 'Reminders'],
   },
   {
-    icon: Search, title: 'AI Research Engine',
-    desc: 'Look up mechanism of action, dosing guidance, interactions, and safety profile for any of 478 compounds before you recommend it. Every entry carries an evidence grade, so you can see how solid the data actually is.',
+    icon: Search, title: '478-Compound Library',
+    desc: 'Dosing, forms, and half-life data already structured for supplements, peptides, and hormones. Every entry carries an evidence grade, so you can see how solid the data actually is before you build a protocol on it.',
     color: 'var(--teal-deep)', span: 3, featured: true,
-    tags: ['Mechanism', 'Dosing', 'Interactions', 'Evidence-graded'],
+    tags: ['Dosing', 'Half-lives', 'Interactions', 'Evidence-graded'],
   },
   {
     icon: Clock, title: 'Client Roster & Adherence',

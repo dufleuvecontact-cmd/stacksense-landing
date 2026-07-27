@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { ChevronDown } from 'lucide-react'
 
 const faqs = [
-  { q:'I only coach a couple of clients — is this overkill?', a:'No — whether you run 3 clients or 300, roster and adherence tracking work the same. The protocol library and AI research tools are there when you need them, and invisible when you don\'t.' },
+  { q:'I only coach a couple of clients — is this overkill?', a:'No — whether you run 3 clients or 300, roster and adherence tracking work the same. The protocol library and templates are there when you need them, and invisible when you don\'t.' },
   { q:'Who\'s behind this?', a:'I\'m Jad. I started tracking my own supplements because I couldn\'t tell which of the eight I was taking actually did anything. Then I talked to around ten coaches and heard the same problem every time: clients say they\'re compliant, and there\'s no way to check. I\'m not a coach — I built the tool for the problem they described. StackSense is founder-built, and founding coaches go first when invites start.' },
   { q:'Is this medical advice?', a:'No. StackSense tracks and explains — it doesn\'t prescribe or replace your clinical judgment. It gives you your client\'s own data (adherence, and bloodwork once shared) so you can make better calls, not a diagnosis engine.' },
   { q:'What can I actually see about a client?', a:'Dose adherence on the protocols you assigned — that scope is granted when they accept your invite, because it\'s what coaching needs. Bloodwork only if they separately consent to it, and every lab read is logged. They can narrow the scope or disconnect you entirely from their own app at any time, and your access ends immediately.' },

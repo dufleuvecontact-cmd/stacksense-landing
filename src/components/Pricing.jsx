@@ -3,35 +3,25 @@ import { Check, Star } from 'lucide-react'
 
 // Tiers per PAYMENT_MODEL (July 27, 2026): flat monthly, stepped by active-client
 // count. Hard caps, no metered overage. Founding is its own locked Price object.
-// ponytail: prices live here as plain copy — editing a number is a one-line diff,
-// so no config layer. Founding slot count is the one thing that goes stale; it's
-// the `note` string below.
+// Every tier ships the identical feature set — the only variable is client count,
+// so features are listed ONCE below the grid instead of per-card. Don't reintroduce
+// per-tier feature lists; the whole pitch is that there is no feature ladder.
+// ponytail: prices are plain copy — editing a number is a one-line diff, no config
+// layer. The founding slot count is the string that goes stale; it's `note`.
 const tiers = [
   {
     name: 'Founding Partner',
     price: '$49',
     cap: 'Up to 50 clients',
     perClient: 'under $1 per client',
-    note: 'First 30 coaches only · free until the dashboard ships',
+    note: 'First 30 coaches only · free until the dashboard ships · locked at $49 forever',
     locked: true,
-    features: [
-      'Locked at $49/mo forever — never repriced',
-      'Pro-tier client limits',
-      'Weekly 20-min feedback call while we build',
-      'Your requests shape what ships first',
-    ],
   },
   {
     name: 'Solo',
     price: '$79',
     cap: 'Up to 20 clients',
     perClient: '$3.95 per client at cap',
-    features: [
-      'Full protocol library and templates',
-      'Client roster with dose adherence',
-      'AI research engine',
-      'Consent-gated bloodwork',
-    ],
   },
   {
     name: 'Pro',
@@ -39,25 +29,25 @@ const tiers = [
     cap: 'Up to 50 clients',
     perClient: 'under $3 per client at cap',
     featured: true,
-    features: [
-      'Everything in Solo',
-      'Room for a full roster',
-      'Priority support',
-      'Everything included — no add-ons',
-    ],
   },
   {
     name: 'Studio',
     price: '$249',
     cap: 'Unlimited clients',
     perClient: 'fair-use policy applies',
-    features: [
-      'Everything in Pro',
-      'Unlimited client seats',
-      'Built for clinics and multi-coach teams',
-      'Custom pricing above ~150 clients',
-    ],
   },
+]
+
+// Identical on every plan, including Founding.
+const included = [
+  'Protocol templates with one-tap assign',
+  'Client roster with real dose adherence',
+  '478-compound library with dosing and half-life data',
+  'Interaction and redundancy flags',
+  'Consent-gated bloodwork, revocable by the client',
+  'Invite-by-link onboarding, no app store',
+  'The client app, free for every client',
+  'No paid add-ons — nothing is held back for a higher tier',
 ]
 
 export default function Pricing() {
@@ -74,13 +64,13 @@ export default function Pricing() {
   return (
     <section id="pricing" ref={ref} className="section" style={{ background: 'var(--bg)', borderTop: '1px solid var(--border)' }}>
       <div className="wrap">
-        <div className="sr" style={{ textAlign: 'center', marginBottom: '3rem' }}>
+        <div className="sr" style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
           <p className="eyebrow" style={{ marginBottom: '.75rem' }}>Pricing</p>
           <h2 className="h2" style={{ marginBottom: '1rem' }}>
-            One flat price. <span className="teal-text">No add-on trap.</span>
+            Every plan is the same. <span className="teal-text">You pay for client count.</span>
           </h2>
           <p className="lead" style={{ maxWidth: 540, margin: '0 auto' }}>
-            Pick a tier by how many clients you run. Everything is included at every tier — no paid extras for nutrition, automation, or payments. Your clients never pay anything.
+            No feature ladder, no add-ons, nothing locked behind a higher tier. Pick the plan that fits your roster size — that's the only difference. Your clients never pay anything.
           </p>
         </div>
 
@@ -106,15 +96,6 @@ export default function Pricing() {
 
               {t.note && <div className="price-note">{t.note}</div>}
 
-              <ul className="price-features">
-                {t.features.map(f => (
-                  <li key={f}>
-                    <Check size={14} color="var(--teal)" strokeWidth={2.5} style={{ flexShrink: 0, marginTop: 3 }} />
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
-
               <a href="#waitlist" className={`btn ${t.featured || t.locked ? 'btn-teal' : 'btn-outline'} price-cta`}>
                 Join the waitlist
               </a>
@@ -122,11 +103,19 @@ export default function Pricing() {
           ))}
         </div>
 
+        <div className="sr-fade price-included">
+          <p className="price-included-head">Included on every plan</p>
+          <ul className="price-included-list">
+            {included.map(f => (
+              <li key={f}>
+                <Check size={14} color="var(--teal)" strokeWidth={2.5} style={{ flexShrink: 0, marginTop: 3 }} />
+                <span>{f}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <div className="sr-fade price-foot">
-          <p className="small-text price-foot-line">
-            <strong style={{ color: 'var(--text-2)' }}>Client app: free forever.</strong>{' '}
-            Your clients log doses and bloodwork at no cost, on any device, with no app store.
-          </p>
           <p className="small-text price-foot-line">
             Hit your client limit and only <em>new</em> invites pause — existing clients are never cut off. Monthly billing, cancel anytime. Nothing is charged until the coach dashboard ships to you.
           </p>
@@ -141,13 +130,12 @@ export default function Pricing() {
           display: grid;
           grid-template-columns: repeat(4, 1fr);
           gap: 1rem;
-          align-items: start;
+          align-items: stretch;
         }
         .price-card {
           display: flex;
           flex-direction: column;
           padding: 1.6rem 1.4rem;
-          height: 100%;
           position: relative;
           cursor: default;
         }
@@ -189,20 +177,42 @@ export default function Pricing() {
           background: var(--teal-muted); border: 1px solid rgba(45,106,79,.18);
           border-radius: 8px; padding: .45rem .6rem; margin-top: .8rem;
         }
-        .price-features {
-          list-style: none; display: flex; flex-direction: column; gap: .45rem;
-          margin: 1.1rem 0 1.4rem;
+        /* auto keeps every CTA on the same baseline even though the Founding card
+           carries an extra note block; the rule below guarantees a minimum gap
+           regardless of which element ends up directly above the button */
+        .price-cta { margin-top: auto; width: 100%; justify-content: center; font-size: .84rem; }
+        .price-card > *:nth-last-child(2) { margin-bottom: 1.4rem; }
+        .price-included {
+          margin-top: 2.5rem;
+          background: #fff;
+          border: 1px solid var(--border);
+          border-radius: 14px;
+          padding: 1.75rem 2rem;
         }
-        .price-features li {
-          display: flex; align-items: flex-start; gap: .45rem;
-          font-family: var(--font-sans); font-size: .8rem;
+        .price-included-head {
+          font-family: var(--font-sans); font-size: .7rem; font-weight: 700;
+          letter-spacing: .1em; text-transform: uppercase;
+          color: var(--text-3); margin-bottom: 1.1rem; text-align: center;
+        }
+        .price-included-list {
+          list-style: none;
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: .6rem 2rem;
+        }
+        .price-included-list li {
+          display: flex; align-items: flex-start; gap: .5rem;
+          font-family: var(--font-sans); font-size: .84rem;
           color: var(--text-2); line-height: 1.5;
         }
-        .price-cta { margin-top: auto; width: 100%; justify-content: center; font-size: .84rem; }
-        .price-foot { margin-top: 2.5rem; text-align: center; max-width: 620px; margin-left: auto; margin-right: auto; }
+        .price-foot { margin-top: 2rem; text-align: center; max-width: 620px; margin-left: auto; margin-right: auto; }
         .price-foot-line { margin-bottom: .6rem; }
         @media (max-width: 1000px) {
           .price-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem 1rem; }
+        }
+        @media (max-width: 700px) {
+          .price-included-list { grid-template-columns: 1fr; }
+          .price-included { padding: 1.5rem 1.25rem; }
         }
         @media (max-width: 560px) {
           .price-grid { grid-template-columns: 1fr; }
