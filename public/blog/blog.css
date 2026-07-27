@@ -1,16 +1,18 @@
 /* StackSense blog shared styles. One source of truth for /blog/. */
 
 :root {
-  --brand-dark: #0c0e12;
-  --brand-dark-2: #12151c;
-  --teal: #1a8c87;
-  --teal-dark: #157a76;
+  --brand-dark: #081412;
+  --brand-dark-2: #0c1a18;
+  --teal: #2D6A4F;
+  --teal-dark: #1B4332;
   --paper: #f5f7f6;
   --ink: #0c1a18;
   --body: #334e4b;
   --muted: #5a716d;
   --faint: #708884;
   --line: #dce8e5;
+  --header-bg: rgba(255, 255, 255, .7);
+  --header-border: #dce8e5;
   --card-shadow: 0 12px 40px rgba(15, 23, 42, .06);
 }
 
@@ -29,8 +31,13 @@ a:hover { text-decoration: underline; }
 /* ---------- Site header (brand chrome) ---------- */
 
 .site-header {
-  background: var(--brand-dark);
-  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--header-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--header-border);
 }
 
 .site-header .inner {
@@ -47,27 +54,27 @@ a:hover { text-decoration: underline; }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: .55rem;
-  color: #fff;
-  font-weight: 800;
-  font-size: 1.08rem;
-  letter-spacing: -.01em;
+  gap: .5rem;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -.02em;
 }
 .brand:hover { text-decoration: none; opacity: .9; }
 .brand img { width: 26px; height: 26px; border-radius: 6px; display: block; }
 
 .site-nav { display: flex; align-items: center; gap: 1.1rem; }
-.site-nav .navlink { color: rgba(255, 255, 255, .82); font-size: .95rem; font-weight: 600; }
-.site-nav .navlink:hover { color: #fff; text-decoration: none; }
+.site-nav .navlink { color: var(--muted); font-size: .875rem; font-weight: 500; }
+.site-nav .navlink:hover { color: var(--teal); text-decoration: none; }
 
 .btn-cta {
   display: inline-block;
   background: var(--teal);
   color: #fff;
-  padding: .55rem 1rem;
-  border-radius: .7rem;
+  padding: .55rem 1.3rem;
+  border-radius: 8px;
   font-weight: 700;
-  font-size: .92rem;
+  font-size: .82rem;
   white-space: nowrap;
 }
 .btn-cta:hover { background: var(--teal-dark); text-decoration: none; }
@@ -154,11 +161,13 @@ th { background: #eff7f4; font-weight: 700; }
   background: var(--teal);
   color: #fff;
   padding: .9rem 1.4rem;
-  border-radius: .8rem;
+  border-radius: 8px;
   font-weight: 700;
   margin: 1rem 0;
+  border: 1px solid var(--teal);
+  transition: all .2s ease;
 }
-.cta:hover { text-decoration: none; background: var(--teal-dark); }
+.cta:hover { text-decoration: none; background: var(--teal-dark); border-color: var(--teal-dark); box-shadow: 0 4px 12px rgba(45,106,79,.15); }
 
 .ctaband {
   background: #fff;
@@ -222,8 +231,8 @@ th { background: #eff7f4; font-weight: 700; }
   font-weight: 700;
   letter-spacing: .04em;
   text-transform: uppercase;
-  color: var(--teal);
-  background: #e6f2f1;
+  color: var(--teal-dark);
+  background: rgba(45, 106, 79, .11);
   border-radius: 99px;
   padding: .22rem .65rem;
 }

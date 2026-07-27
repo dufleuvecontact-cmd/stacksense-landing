@@ -7,6 +7,7 @@ const links = [
   { label: 'Features', href: '/#features' },
   { label: 'Pricing', href: '/#pricing' },
   { label: 'FAQ', href: '/#faq' },
+  { label: 'Blog', href: '/blog/' },
   { label: 'Investors', href: '/investors' },
 ]
 
