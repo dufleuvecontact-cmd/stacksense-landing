@@ -139,10 +139,22 @@ export default function Pricing() {
           position: relative;
           cursor: default;
         }
+        /* Featured tier = solid forest card, white text (mockup treatment) */
         .price-featured {
-          border-color: rgba(45,106,79,.35);
-          box-shadow: var(--shadow-md);
-          background: linear-gradient(135deg, #fff 0%, rgba(45,106,79,.05) 100%);
+          background: var(--teal-deep);
+          border-color: var(--teal-deep);
+          box-shadow: var(--shadow-lg);
+        }
+        .price-featured .price-name,
+        .price-featured .price-num { color: #fff; }
+        .price-featured .price-cap { color: rgba(255,255,255,.85); }
+        .price-featured .price-per,
+        .price-featured .price-unit { color: rgba(255,255,255,.55); }
+        .price-featured .price-cta {
+          background: #fff; border-color: #fff; color: var(--teal-deep);
+        }
+        .price-featured .price-cta:hover {
+          background: var(--bg); border-color: var(--bg); box-shadow: none;
         }
         .price-locked {
           background: linear-gradient(135deg, #fff 0%, rgba(45,106,79,.03) 100%);
@@ -151,10 +163,10 @@ export default function Pricing() {
           position: absolute;
           top: -10px; left: 1.4rem;
           display: inline-flex; align-items: center; gap: .25rem;
-          background: var(--teal); color: #fff;
-          font-family: var(--font-sans); font-size: .64rem; font-weight: 700;
-          letter-spacing: .04em; text-transform: uppercase;
-          padding: .25rem .55rem; border-radius: 6px;
+          background: var(--teal-light); color: #08261a;
+          font-family: var(--font-mono); font-size: .62rem; font-weight: 600;
+          letter-spacing: .05em; text-transform: uppercase;
+          padding: .25rem .55rem; border-radius: 9999px;
         }
         .price-name { font-size: 1rem; margin-bottom: .6rem; }
         .price-amount { display: flex; align-items: baseline; gap: .2rem; }

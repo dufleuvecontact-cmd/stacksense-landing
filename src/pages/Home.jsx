@@ -28,8 +28,8 @@ export default function Home() {
       <MidCta />
       <Features />
       <Pricing />
-      <Waitlist />
       <FAQ />
+      <Waitlist />
       <Contact />
       <StickyBar />
     </main>
