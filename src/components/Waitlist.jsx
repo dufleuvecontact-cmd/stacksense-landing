@@ -76,7 +76,7 @@ export default function Waitlist() {
       <style>{`
         .wl-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 3rem; align-items: center; }
         .wl-pitch { display: flex; flex-direction: column; align-items: flex-start; }
-        .wl-offer { width: 100%; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem 1.4rem; margin-bottom: 1.5rem; box-shadow: var(--shadow-md); }
+        .wl-offer { width: 100%; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.4rem; margin-bottom: 1.5rem; }
         .wl-benefits { list-style: none; display: flex; flex-direction: column; gap: .6rem; width: 100%; }
         .wl-benefits li { display: flex; align-items: center; gap: .55rem; }
         .wl-reassure { text-align: center; font-size: .78rem; color: var(--text-3); margin-top: 1rem; }

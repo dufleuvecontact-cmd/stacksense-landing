@@ -13,7 +13,7 @@ const faqs = [
 
 function Item({ q, a, open, onClick, i }) {
   return (
-    <div style={{ border:'1px solid var(--border)', borderRadius:12, overflow:'hidden', background: open?'#fff':'var(--bg)', transition:'background .2s' }}>
+    <div style={{ border:'1px solid var(--border)', borderRadius:8, overflow:'hidden', background: open?'#fff':'var(--bg)', transition:'background .2s' }}>
       <h3 style={{ margin:0 }}>
         <button onClick={onClick} className="faq-q" id={`faq-q-${i}`} aria-controls={`faq-a-${i}`} style={{ width:'100%',background:'none',border:'none',padding:'1.05rem 1.25rem',display:'flex',alignItems:'center',justifyContent:'space-between',gap:'1rem',cursor:'pointer',textAlign:'left',color:'var(--text)',fontFamily:'var(--font-sans)' }} aria-expanded={open}>
           <span style={{ fontSize:'.9rem',fontWeight:600,lineHeight:1.4 }}>{q}</span>

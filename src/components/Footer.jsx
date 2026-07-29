@@ -14,7 +14,7 @@ export default function Footer() {
       {/* Main footer */}
       <div style={{ maxWidth:1160,margin:'0 auto',padding:'3rem 1.5rem 0' }}>
         {/* Regulatory disclaimer */}
-        <div style={{ background:'rgba(255,255,255,.03)', border:'1px solid rgba(255,255,255,.06)', borderRadius:14, padding:'1.5rem', marginBottom:'3rem' }}>
+        <div style={{ background:'rgba(255,255,255,.03)', border:'1px solid rgba(255,255,255,.06)', borderRadius:8, padding:'1.5rem', marginBottom:'3rem' }}>
           <h4 style={{ fontSize:'.75rem', fontWeight:700, letterSpacing:'.08em', textTransform:'uppercase', color:'rgba(255,255,255,.6)', marginBottom:'.4rem', fontFamily:'var(--font-sans)' }}>Regulatory Disclaimer</h4>
           <p style={{ fontSize:'.8rem', color:'rgba(255,255,255,.45)', lineHeight:1.65, fontFamily:'var(--font-sans)' }}>
             StackSense is a personal tracking and logging tool. We do not sell, recommend, or prescribe any compounds. Always consult a healthcare provider.
