@@ -25,7 +25,8 @@
     { "source": "/blog/peptide-half-life-and-timing-cheat-sheet.html", "destination": "/blog/peptide-half-life-and-timing-cheat-sheet", "permanent": true },
     { "source": "/blog/how-to-track-a-cjc-1295-and-ipamorelin-stack.html", "destination": "/blog/how-to-track-a-cjc-1295-and-ipamorelin-stack", "permanent": true },
     { "source": "/blog/peptide-coaching-software.html", "destination": "/blog/peptide-coaching-software", "permanent": true },
-    { "source": "/blog/how-to-track-coaching-clients-protocols.html", "destination": "/blog/how-to-track-coaching-clients-protocols", "permanent": true }
+    { "source": "/blog/how-to-track-coaching-clients-protocols.html", "destination": "/blog/how-to-track-coaching-clients-protocols", "permanent": true },
+    { "source": "/blog/best-app-for-trt-coaches.html", "destination": "/blog/best-app-for-trt-coaches", "permanent": true }
   ],
   "rewrites": [
     { "source": "/blog/best-app-to-track-peptides-2026", "destination": "/blog/best-app-to-track-peptides-2026.html" },
@@ -36,6 +37,7 @@
     { "source": "/blog/how-to-track-a-cjc-1295-and-ipamorelin-stack", "destination": "/blog/how-to-track-a-cjc-1295-and-ipamorelin-stack.html" },
     { "source": "/blog/peptide-coaching-software", "destination": "/blog/peptide-coaching-software.html" },
     { "source": "/blog/how-to-track-coaching-clients-protocols", "destination": "/blog/how-to-track-coaching-clients-protocols.html" },
+    { "source": "/blog/best-app-for-trt-coaches", "destination": "/blog/best-app-for-trt-coaches.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "crons": [
