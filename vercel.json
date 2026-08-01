@@ -30,6 +30,16 @@
     { "source": "/blog/how-to-track-a-semax-and-selank-stack.html", "destination": "/blog/how-to-track-a-semax-and-selank-stack", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/blog/best-app-to-track-peptides-2026", "destination": "/blog/best-app-to-track-peptides-2026.html" },
+    { "source": "/blog/how-to-track-a-retatrutide-stack", "destination": "/blog/how-to-track-a-retatrutide-stack.html" },
+    { "source": "/blog/how-to-track-a-ghk-cu-protocol", "destination": "/blog/how-to-track-a-ghk-cu-protocol.html" },
+    { "source": "/blog/how-to-track-a-bpc-157-and-tb-500-stack", "destination": "/blog/how-to-track-a-bpc-157-and-tb-500-stack.html" },
+    { "source": "/blog/peptide-half-life-and-timing-cheat-sheet", "destination": "/blog/peptide-half-life-and-timing-cheat-sheet.html" },
+    { "source": "/blog/how-to-track-a-cjc-1295-and-ipamorelin-stack", "destination": "/blog/how-to-track-a-cjc-1295-and-ipamorelin-stack.html" },
+    { "source": "/blog/peptide-coaching-software", "destination": "/blog/peptide-coaching-software.html" },
+    { "source": "/blog/how-to-track-coaching-clients-protocols", "destination": "/blog/how-to-track-coaching-clients-protocols.html" },
+    { "source": "/blog/best-app-for-trt-coaches", "destination": "/blog/best-app-for-trt-coaches.html" },
+    { "source": "/blog/how-to-track-a-semax-and-selank-stack", "destination": "/blog/how-to-track-a-semax-and-selank-stack.html" },
     { "source": "/blog/:slug([^./]+)", "destination": "/blog/:slug.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
