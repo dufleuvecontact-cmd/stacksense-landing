@@ -27,7 +27,9 @@
     { "source": "/blog/peptide-coaching-software.html", "destination": "/blog/peptide-coaching-software", "permanent": true },
     { "source": "/blog/how-to-track-coaching-clients-protocols.html", "destination": "/blog/how-to-track-coaching-clients-protocols", "permanent": true },
     { "source": "/blog/best-app-for-trt-coaches.html", "destination": "/blog/best-app-for-trt-coaches", "permanent": true },
-    { "source": "/blog/how-to-track-a-semax-and-selank-stack.html", "destination": "/blog/how-to-track-a-semax-and-selank-stack", "permanent": true }
+    { "source": "/blog/how-to-track-a-semax-and-selank-stack.html", "destination": "/blog/how-to-track-a-semax-and-selank-stack", "permanent": true },
+    { "source": "/blog/glp-1-coaching-software.html", "destination": "/blog/glp-1-coaching-software", "permanent": true },
+    { "source": "/blog/how-to-track-a-tesamorelin-stack.html", "destination": "/blog/how-to-track-a-tesamorelin-stack", "permanent": true }
   ],
   "rewrites": [
     { "source": "/blog/best-app-to-track-peptides-2026", "destination": "/blog/best-app-to-track-peptides-2026.html" },
@@ -40,6 +42,8 @@
     { "source": "/blog/how-to-track-coaching-clients-protocols", "destination": "/blog/how-to-track-coaching-clients-protocols.html" },
     { "source": "/blog/best-app-for-trt-coaches", "destination": "/blog/best-app-for-trt-coaches.html" },
     { "source": "/blog/how-to-track-a-semax-and-selank-stack", "destination": "/blog/how-to-track-a-semax-and-selank-stack.html" },
+    { "source": "/blog/glp-1-coaching-software", "destination": "/blog/glp-1-coaching-software.html" },
+    { "source": "/blog/how-to-track-a-tesamorelin-stack", "destination": "/blog/how-to-track-a-tesamorelin-stack.html" },
     { "source": "/blog/:slug([^./]+)", "destination": "/blog/:slug.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
